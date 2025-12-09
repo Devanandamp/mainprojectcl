@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+{% for i in orders %}
+    <div class="container  w-75 p-5 mt-5 border border-2 shadow mt-5 mb-5">
+        <p>Order ID: {{ i.order_id }}</p>
+        <p>Date: {{ i.ordered_date }}</p>
+        <p>Total: ₹{{ i.amount }}</p>
+        <p>Status: {{ i.delivery_status }}</p>
+
+        <h4>Items:</h4>
+
+        {% for j in i.products.all %}
+<div style="border:1px solid #ccc; padding:10px; margin:10px; display:flex; gap:20px;">
+
+    <img src="{{ j.product.image.url }}"
+         style="width:200px; height:400; border-radius:6px;"
+         alt="{{ j.product.name }}">
+
+    <div>
+        <p><strong>{{ j.product.name }}</strong></p>
+        <p>Price: ₹{{ j.product.price }}</p>
+        <p>Quantity: {{ j.quantity }}</p>
+    </div>
+
+</div>
+{% endfor %}
+
+    </div>
+{% empty %}
+    <h3>No orders found.</h3>
+{% endfor %}
+
+{% endblock %}
